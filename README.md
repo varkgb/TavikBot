@@ -68,6 +68,9 @@ Escribe `/menu` para ver las categorías o `/menuglobal` para la lista completa.
 La marca y la memoria RAM también influyen. Con 2 GB o menos puede ir muy lento. No se puede garantizar el segundo plano en todos los teléfonos.
 
 ---
+## Video Tutorial
+
+https://github.com/varkgb/TavikBot/issues/1#issuecomment-8104298868
 
 ## 📲 Instalación
 
