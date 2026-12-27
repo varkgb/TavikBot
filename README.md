@@ -10,6 +10,10 @@ Bot de WhatsApp para **stickers con audio, descargas, juegos y administración d
 
 Usa un número destinado al bot, limita quién puede escribirle y apágalo con `/bot off` si hay spam. El límite de uso configurable ayuda con algunas conversiones, pero no garantiza que WhatsApp nunca restrinja la cuenta.
 
+## Video Tutorial
+
+https://github.com/user-attachments/assets/1cf9e501-3bc6-417d-98a5-cc02dd1c4507
+
 <details>
 <summary><b>¿Por qué TAVIK no tiene cooldown general? (toca para ver)</b></summary>
 
@@ -68,9 +72,6 @@ Escribe `/menu` para ver las categorías o `/menuglobal` para la lista completa.
 La marca y la memoria RAM también influyen. Con 2 GB o menos puede ir muy lento. No se puede garantizar el segundo plano en todos los teléfonos.
 
 ---
-## Video Tutorial
-
-https://github.com/user-attachments/assets/1cf9e501-3bc6-417d-98a5-cc02dd1c4507
 
 ## 📲 Instalación
 
