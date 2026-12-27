@@ -8,8 +8,6 @@
  * v3.5.0: /s sin fallback a último medio · /as solo audio→sticker · descargas audio (/yt-a…) · stmp4 duración completa · stickers más rápidos · Pinterest/YT formatos
  */
 
-```
-
 const http = require('http')
 const fs = require('fs')
 const path = require('path')
@@ -24,7 +22,7 @@ const {
   downloadMediaMessage,
   downloadContentFromMessage,
   getContentType,
-  proto```
+  proto
 } = require('@whiskeysockets/baileys')
 const pino = require('pino')
 const webpmux = require('node-webpmux')
