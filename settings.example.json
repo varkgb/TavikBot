@@ -1,0 +1,16 @@
+{
+  "PHONE_NUMBER": "",
+  "OWNERS": [],
+  "STICKER_DURATION": 8,
+  "LIMIT_ENABLED": true,
+  "packName": "TavikBot",
+  "packAuthor": "",
+  "botDisplayName": "TAVIK BOT",
+  "ANNOUNCE_JID": "",
+  "ANNOUNCE_OFFLINE": true,
+  "ANNOUNCE_ONLINE": true,
+  "PRIVATE_COMMANDS": false,
+  "enabledGroups": [],
+  "disabledGroups": [],
+  "customTexts": {}
+}

@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="description" content="TAVIK Bot (TavikBot) — Guía y comandos de WhatsApp"/>
+<meta name="theme-color" content="#0b0f14"/>
+<title>TAVIK Bot · Guía y comandos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#0b0f14;--bg2:#12181f;--bg3:#1a222d;--border:#2a3441;--text:#e8eef5;--muted:#8b9aab;--green:#3ecf8e;--blue:#5b9fff;--purple:#b794f6;--orange:#f0a35e;--card:#12181f;--radius:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 70% 40% at 15% 0%,rgba(62,207,142,.11),transparent 50%),radial-gradient(ellipse 50% 35% at 95% 5%,rgba(91,159,255,.1),transparent 45%)}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.84em;background:rgba(91,159,255,.12);color:#8ec5ff;padding:2px 7px;border-radius:6px;border:1px solid rgba(91,159,255,.2)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+.nav{position:sticky;top:0;z-index:100;backdrop-filter:blur(14px);background:rgba(11,15,20,.88);border-bottom:1px solid var(--border)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--text);text-decoration:none;cursor:pointer;border:0;background:0;font-family:inherit;font-size:1rem}
+.logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#238636,#1f6feb 55%,#8957e5);display:grid;place-items:center;font-size:15px}
+.nav-links{display:flex;gap:4px;flex-wrap:wrap}
+.nav-links button{background:transparent;border:none;color:var(--muted);font-family:inherit;font-size:.84rem;font-weight:500;padding:7px 11px;border-radius:8px;cursor:pointer}
+.nav-links button:hover,.nav-links button.active{color:var(--text);background:var(--bg3)}
+.nav-cta{background:rgba(62,207,142,.14)!important;color:var(--green)!important;border:1px solid rgba(62,207,142,.35)!important;text-decoration:none;display:inline-flex;align-items:center;padding:7px 11px;border-radius:8px;font-size:.84rem;font-weight:500}
+.view{display:none;padding:28px 0 48px;animation:fade .22s ease}
+.view.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.page-title{font-size:clamp(1.45rem,3.5vw,1.9rem);font-weight:800;letter-spacing:-.02em;margin-bottom:8px}
+.page-sub{color:var(--muted);margin-bottom:22px;max-width:40em;font-size:.95rem}
+.back-btn{display:inline-flex;align-items:center;gap:6px;background:var(--bg3);border:1px solid var(--border);color:var(--text);font-family:inherit;font-size:.85rem;font-weight:600;padding:8px 12px;border-radius:8px;cursor:pointer;margin-bottom:16px}
+.back-btn:hover{border-color:#4a5568}
+.pill{display:inline-flex;align-items:center;gap:7px;background:rgba(62,207,142,.1);color:var(--green);border:1px solid rgba(62,207,142,.3);padding:4px 11px;border-radius:999px;font-size:.76rem;font-weight:600;margin-bottom:12px}
+.pill .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
+.hero h1{font-size:clamp(1.85rem,4vw,2.55rem);line-height:1.12;font-weight:800;letter-spacing:-.03em;margin-bottom:12px}
+.hero h1 .grad{background:linear-gradient(100deg,var(--green),var(--blue),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{color:var(--muted);font-size:1.02rem;max-width:36em;margin-bottom:20px}
+.cta-row{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:24px}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:10px 16px;border-radius:10px;font-weight:600;font-size:.9rem;border:1px solid transparent;cursor:pointer;font-family:inherit;text-decoration:none;transition:.15s}
+.btn:hover{transform:translateY(-1px);text-decoration:none}
+.btn-green{background:#238636;color:#fff;border-color:#2ea043}
+.btn-green:hover{background:#2ea043;color:#fff}
+.btn-dark{background:var(--bg3);color:var(--text);border-color:var(--border)}
+.btn-dark:hover{border-color:#4a5568;color:#fff}
+.btn-ghost{background:transparent;color:var(--blue);border-color:rgba(91,159,255,.35)}
+.btn-ghost:hover{background:rgba(91,159,255,.1);color:#8ec5ff}
+.menu-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.menu-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;cursor:pointer;text-align:left;font-family:inherit;color:inherit;transition:.15s}
+.menu-card:hover{border-color:#4a5568;transform:translateY(-2px)}
+.menu-card .ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:1.2rem;margin-bottom:12px;border:1px solid var(--border)}
+.ico-g{background:rgba(62,207,142,.12)}.ico-b{background:rgba(91,159,255,.12)}.ico-p{background:rgba(183,148,246,.12)}.ico-o{background:rgba(240,163,94,.12)}.ico-pk{background:rgba(246,135,179,.12)}.ico-r{background:rgba(252,129,129,.12)}
+.menu-card h3{font-size:1.02rem;margin-bottom:4px}.menu-card p{color:var(--muted);font-size:.86rem}
+.guide-block{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin-bottom:12px}
+.guide-block h3{font-size:1.05rem;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.guide-block h3 .n{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#238636,#1f6feb);display:grid;place-items:center;font-size:.78rem;font-weight:800}
+.guide-block p,.guide-block li{color:var(--muted);font-size:.92rem}
+.guide-block ul{padding-left:18px;margin:8px 0}.guide-block li{margin-bottom:5px}
+.example{background:#070a0e;border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-top:10px;font-size:.88rem}
+.example strong{color:var(--text)}.example .say{color:#8ec5ff;font-family:"JetBrains Mono",monospace;font-size:.9em}
+.tip{margin-top:10px;font-size:.84rem;background:rgba(240,163,94,.1);border:1px solid rgba(240,163,94,.25);color:var(--orange);padding:9px 11px;border-radius:8px}
+.ok{margin-top:10px;font-size:.84rem;background:rgba(62,207,142,.1);border:1px solid rgba(62,207,142,.25);color:var(--green);padding:9px 11px;border-radius:8px}
+.cmd-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:10px}
+.cmd-card h4{font-size:.98rem;margin-bottom:6px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.cmd-card .desc{color:var(--muted);font-size:.9rem;margin-bottom:8px}
+.cmd-card .ex{font-size:.85rem;background:var(--bg3);border-radius:8px;padding:8px 10px;border:1px solid var(--border)}
+.cmd-card .ex span{color:#8ec5ff;font-family:"JetBrains Mono",monospace}
+.cmd-card.hidden{display:none}
+.badge{font-size:.68rem;font-weight:700;padding:2px 7px;border-radius:999px}
+.badge-new{background:rgba(62,207,142,.15);color:var(--green);border:1px solid rgba(62,207,142,.3)}
+.badge-audio{background:rgba(183,148,246,.15);color:var(--purple);border:1px solid rgba(183,148,246,.3)}
+.search-box{margin-bottom:14px;position:relative}
+.search-box input{width:100%;background:var(--bg2);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:11px 14px 11px 38px;font-size:.92rem;font-family:inherit;outline:none}
+.search-box input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(91,159,255,.12)}
+.search-box::before{content:"⌕";position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.sec-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;margin:18px 0 10px}
+.step{display:grid;grid-template-columns:auto 1fr;gap:12px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;margin-bottom:10px}
+.step-n{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#238636,#1f6feb);display:grid;place-items:center;font-weight:800;font-size:.85rem}
+.step h3{font-size:.95rem;margin-bottom:3px}.step p{color:var(--muted);font-size:.88rem}
+pre{background:#070a0e;border:1px solid var(--border);border-radius:10px;padding:11px 12px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.78rem;color:#c9d1d9;margin-top:8px;line-height:1.5;position:relative}
+pre .c{color:#6e7a8a}
+.copy-btn{position:absolute;top:8px;right:8px;background:var(--bg3);border:1px solid var(--border);color:var(--muted);border-radius:6px;padding:3px 8px;font-size:.7rem;cursor:pointer;font-family:inherit}
+.faq-item{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:8px;overflow:hidden}
+.faq-q{width:100%;text-align:left;background:transparent;border:none;color:var(--text);font-family:inherit;font-size:.92rem;font-weight:600;padding:13px 14px;cursor:pointer;display:flex;justify-content:space-between;gap:10px}
+.faq-a{display:none;padding:0 14px 13px;color:var(--muted);font-size:.88rem}
+.faq-item.open .faq-a{display:block}
+footer{border-top:1px solid var(--border);padding:20px 0 32px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;color:var(--muted);font-size:.82rem}
+footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="wrap nav-inner">
+<button type="button" class="brand" data-go="home"><span class="logo">🤖</span> TAVIK Bot</button>
+<div class="nav-links">
+<button type="button" data-go="home" class="active">Inicio</button>
+<button type="button" data-go="guia">Cómo usar</button>
+<button type="button" data-go="comandos">Comandos</button>
+<button type="button" data-go="instalar">Instalar</button>
+<button type="button" data-go="faq">FAQ</button>
+<a class="nav-cta" href="https://github.com/varkgb/TavikBot" target="_blank" rel="noopener">GitHub</a>
+</div></div></nav>
+
+<!-- HOME -->
+<div class="view active" id="view-home"><div class="wrap hero">
+<div class="pill"><span class="dot"></span> v3.6.0 · Open source · Termux</div>
+<h1>Bot multifunción para <span class="grad">WhatsApp</span></h1>
+<p class="lead">Stickers, descargas, juegos y herramientas. Cada botón abre su propia sección (no te manda al final de una página larga).</p>
+<div class="cta-row">
+<button type="button" class="btn btn-green" data-go="comandos">Ver comandos</button>
+<button type="button" class="btn btn-dark" data-go="guia">Cómo usar el bot</button>
+<button type="button" class="btn btn-ghost" data-go="instalar">Instalar</button>
+<a class="btn btn-dark" href="https://github.com/varkgb/TavikBot" target="_blank" rel="noopener">GitHub</a>
+</div>
+<p class="sec-label">Menú principal</p>
+<div class="menu-grid">
+<button type="button" class="menu-card" data-go="guia"><div class="ico ico-o">📖</div><h3>Cómo usar</h3><p>Explicación simple, paso a paso</p></button>
+<button type="button" class="menu-card" data-go="cat-stickers"><div class="ico ico-g">🎨</div><h3>Stickers</h3><p>/s · /s-a · /as · /stmp4</p></button>
+<button type="button" class="menu-card" data-go="cat-descargas"><div class="ico ico-b">⬇️</div><h3>Descargas</h3><p>YT, TikTok, IG, Pin, audio…</p></button>
+<button type="button" class="menu-card" data-go="cat-herramientas"><div class="ico ico-p">🧰</div><h3>Herramientas</h3><p>Traducir, clima, menú, ayuda</p></button>
+<button type="button" class="menu-card" data-go="cat-vinculos"><div class="ico ico-pk">💕</div><h3>Vínculos</h3><p>Novios, casarse, pareja</p></button>
+<button type="button" class="menu-card" data-go="cat-diversion"><div class="ico ico-o">🎮</div><h3>Diversión</h3><p>Juegos, medidores, acciones</p></button>
+<button type="button" class="menu-card" data-go="cat-comunidad"><div class="ico ico-b">👥</div><h3>Comunidad</h3><p>Grupos, kick, todos</p></button>
+<button type="button" class="menu-card" data-go="cat-seguridad"><div class="ico ico-r">🛡️</div><h3>Seguridad</h3><p>Filtro, spam, bot on/off</p></button>
+<button type="button" class="menu-card" data-go="cat-siempre"><div class="ico ico-g">⚡</div><h3>Siempre activos</h3><p>Audio + sticker sin /comando</p></button>
+<button type="button" class="menu-card" data-go="instalar"><div class="ico ico-p">📲</div><h3>Instalar</h3><p>Termux desde cero</p></button>
+</div>
+</div></div>
+
+<!-- GUIA -->
+<div class="view" id="view-guia"><div class="wrap">
+<button type="button" class="back-btn" data-go="home">← Inicio</button>
+<h1 class="page-title">Cómo usar el bot</h1>
+<p class="page-sub">Para alguien que nunca ha usado un bot. Pocos pasos, con ejemplos.</p>
+
+<div class="guide-block">
+<h3><span class="n">1</span> ¿Qué es un comando?</h3>
+<p>Es un texto que empieza con <code>/</code>. Se lo escribes al bot en el chat (privado del bot o un grupo donde esté activo). El bot lo lee y hace algo: sticker, descarga, menú, etc.</p>
+<div class="example"><strong>Ejemplos:</strong> <span class="say">/s</span> · <span class="say">/yt</span> · <span class="say">/menu</span></div>
+</div>
+
+<div class="guide-block">
+<h3><span class="n">2</span> Tres formas de usarlo</h3>
+<ul>
+<li><strong>Responder:</strong> mantén pulsado un mensaje (foto, video…) → Responder → escribe el comando.</li>
+<li><strong>Al enviar:</strong> eliges una foto/video y en el texto pones el comando (ej. <code>/s</code>) antes de enviar.</li>
+<li><strong>Con enlace:</strong> comando + espacio + link. Ejemplo: <span class="say">/yt https://youtu.be/xxxxx</span></li>
+</ul>
+<div class="tip">Si escribes solo <code>/s</code> sin foto ni respuesta, el bot dirá que no pudo. Necesita una imagen o video.</div>
+</div>
+
+<div class="guide-block">
+<h3><span class="n">3</span> Hacer un sticker</h3>
+<p><strong>Opción A:</strong> alguien manda una foto → tú respondes con <code>/s</code>.</p>
+<p><strong>Opción B:</strong> envías tú la foto y en el texto pones <code>/s</code>.</p>
+<div class="ok">El bot te devuelve el sticker. Si era video corto, puede salir animado.</div>
+</div>
+
+<div class="guide-block">
+<h3><span class="n">4</span> Sticker con sonido</h3>
+<ul>
+<li>Responde a un <strong>video con audio</strong> con <code>/s-a</code>.</li>
+<li>O responde a un <strong>sticker</strong> enviando una <strong>nota de voz</strong> (se une solo, sin comando).</li>
+<li>O escribe <code>/as</code> para forzar la combinación.</li>
+</ul>
+<div class="tip">Si mandas un sticker respondiendo a un audio, no se mezcla solo (evita confusiones). Usa audio → sticker, o el comando <code>/as</code>.</div>
+</div>
+
+<div class="guide-block">
+<h3><span class="n">5</span> Descargar de internet</h3>
+<p>Copia el link y escribe, por ejemplo:</p>
+<div class="example"><span class="say">/yt https://youtu.be/xxxxx</span><br/><span class="say">/tk https://tiktok.com/...</span><br/><span class="say">/pin https://pin.it/...</span></div>
+<p style="margin-top:8px">Solo el audio (música):</p>
+<div class="example"><span class="say">/yt-a https://youtu.be/xxxxx</span></div>
+<div class="tip">En el móvil del bot debe estar instalado <code>yt-dlp</code>.</div>
+</div>
+
+<div class="guide-block">
+<h3><span class="n">6</span> Si te pierdes</h3>
+<ul>
+<li><code>/menu</code> — categorías dentro del chat</li>
+<li><code>/menug</code> — lista larga</li>
+<li><code>/tutorial</code> — resumen rápido</li>
+<li><code>/ayuda s</code> — explicación de un comando (cambia la s)</li>
+</ul>
+<div class="cta-row" style="margin-top:12px;margin-bottom:0">
+<button type="button" class="btn btn-green" data-go="comandos">Listado de comandos</button>
+<button type="button" class="btn btn-dark" data-go="cat-stickers">Solo stickers</button>
+</div>
+</div>
+</div></div>
+
+<!-- HUB COMANDOS -->
+<div class="view" id="view-comandos"><div class="wrap">
+<button type="button" class="back-btn" data-go="home">← Inicio</button>
+<h1 class="page-title">Categorías de comandos</h1>
+<p class="page-sub">Toca una categoría: se abre su propia sección con lista completa y ejemplos.</p>
+<div class="menu-grid">
+<button type="button" class="menu-card" data-go="cat-stickers"><div class="ico ico-g">🎨</div><h3>Stickers</h3><p>Crear, audio, convertir</p></button>
+<button type="button" class="menu-card" data-go="cat-descargas"><div class="ico ico-b">⬇️</div><h3>Descargas</h3><p>Redes + solo audio</p></button>
+<button type="button" class="menu-card" data-go="cat-herramientas"><div class="ico ico-p">🧰</div><h3>Herramientas</h3><p>Utilidades</p></button>
+<button type="button" class="menu-card" data-go="cat-vinculos"><div class="ico ico-pk">💕</div><h3>Vínculos</h3><p>Parejas del bot</p></button>
+<button type="button" class="menu-card" data-go="cat-diversion"><div class="ico ico-o">🎮</div><h3>Diversión</h3><p>Juegos y acciones</p></button>
+<button type="button" class="menu-card" data-go="cat-comunidad"><div class="ico ico-b">👥</div><h3>Comunidad</h3><p>Grupos</p></button>
+<button type="button" class="menu-card" data-go="cat-seguridad"><div class="ico ico-r">🛡️</div><h3>Seguridad</h3><p>Moderación</p></button>
+<button type="button" class="menu-card" data-go="cat-siempre"><div class="ico ico-g">⚡</div><h3>Siempre activos</h3><p>Sin escribir /</p></button>
+</div>
+</div></div>
+
+<!-- STICKERS -->
+<div class="view" id="view-cat-stickers"><div class="wrap">
+<button type="button" class="back-btn" data-go="comandos">← Categorías</button>
+<h1 class="page-title">🎨 Stickers</h1>
+<p class="page-sub">Crear stickers desde fotos, videos o enlaces.</p>
+<div class="search-box"><input type="search" class="cat-search" placeholder="Buscar en stickers…"/></div>
+<div class="cmd-card" data-q="s sticker stk st"><h4><code>/s</code> <code>/stk</code> <code>/st</code></h4><p class="desc">Convierte imagen o video corto en sticker. Si es video, puede salir animado.</p><div class="ex"><strong>Cómo:</strong> responde a una foto/video con <span>/s</span><br/>o envía la foto con <span>/s</span> en el texto<br/>o <span>/s https://enlace.com/foto.jpg</span></div></div>
+<div class="cmd-card" data-q="s recortar crop"><h4><code>/s recortar</code></h4><p class="desc">Igual que /s, pero en cuadrado 1:1 centrado.</p><div class="ex">Responde a una imagen con <span>/s recortar</span></div></div>
+<div class="cmd-card" data-q="s-a sa audio"><h4><code>/s-a</code> <code>/sa</code></h4><p class="desc">Sticker animado <strong>con sonido</strong> desde un video o link de video.</p><div class="ex">Responde a un video con <span>/s-a</span><br/>o <span>/s-a https://tiktok.com/...</span></div></div>
+<div class="cmd-card" data-q="s-a recortar"><h4><code>/s-a recortar</code></h4><p class="desc">Sticker con audio en formato cuadrado.</p><div class="ex">Responde al video con <span>/s-a recortar</span></div></div>
+<div class="cmd-card" data-q="as combinar audio"><h4><code>/as</code></h4><p class="desc">Une un sticker con un audio. Con el comando escrito valen las dos direcciones.</p><div class="ex">Responde a un audio con un sticker y escribe <span>/as</span></div></div>
+<div class="cmd-card" data-q="steal robar"><h4><code>/steal</code> <code>/robar</code></h4><p class="desc">Copia un sticker ajeno con el pack del bot.</p><div class="ex">Responde al sticker con <span>/steal</span></div></div>
+<div class="cmd-card" data-q="vrit texto"><h4><code>/vrit</code> <code>/texto</code></h4><p class="desc">Sticker de texto (fondo blanco, letras negras).</p><div class="ex"><span>/vrit Hola mundo</span></div></div>
+<div class="cmd-card" data-q="qr"><h4><code>/qr</code></h4><p class="desc">Código QR como sticker.</p><div class="ex"><span>/qr https://wa.me/</span></div></div>
+<div class="cmd-card" data-q="cut"><h4><code>/cut</code></h4><p class="desc">Recorta imagen/video a 1:1 (devuelve media, no sticker).</p><div class="ex">Responde a una foto con <span>/cut</span></div></div>
+<div class="cmd-card" data-q="stimg toimg"><h4><code>/stimg</code> <code>/toimg</code></h4><p class="desc">Sticker → imagen PNG.</p><div class="ex">Responde al sticker con <span>/stimg</span></div></div>
+<div class="cmd-card" data-q="stmp4 mp4"><h4><code>/stmp4</code> <code>/st2mp4</code> <span class="badge badge-new">v3.5</span></h4><p class="desc">Sticker → video MP4, intentando guardar toda la duración y el audio si lo había.</p><div class="ex">Responde al sticker con <span>/stmp4</span></div></div>
+</div></div>
+
+<!-- DESCARGAS -->
+<div class="view" id="view-cat-descargas"><div class="wrap">
+<button type="button" class="back-btn" data-go="comandos">← Categorías</button>
+<h1 class="page-title">⬇️ Descargas</h1>
+<p class="page-sub">Videos o solo audio desde enlaces. En Termux: yt-dlp + ffmpeg.</p>
+<div class="search-box"><input type="search" class="cat-search" placeholder="Buscar en descargas…"/></div>
+<p class="sec-label">Por plataforma</p>
+<div class="cmd-card" data-q="yt youtube"><h4><code>/yt</code></h4><p class="desc">Descarga de YouTube.</p><div class="ex"><span>/yt https://youtu.be/xxxxx</span></div></div>
+<div class="cmd-card" data-q="tk tiktok"><h4><code>/tk</code></h4><p class="desc">Descarga de TikTok.</p><div class="ex"><span>/tk https://vm.tiktok.com/...</span></div></div>
+<div class="cmd-card" data-q="ig instagram"><h4><code>/ig</code></h4><p class="desc">Instagram (reels/posts compatibles).</p><div class="ex"><span>/ig https://instagram.com/...</span></div></div>
+<div class="cmd-card" data-q="fb facebook"><h4><code>/fb</code></h4><p class="desc">Facebook / fb.watch.</p><div class="ex"><span>/fb https://fb.watch/...</span></div></div>
+<div class="cmd-card" data-q="x tw twitter"><h4><code>/x</code> <code>/tw</code></h4><p class="desc">X (Twitter).</p><div class="ex"><span>/x https://x.com/.../status/...</span></div></div>
+<div class="cmd-card" data-q="pin pinterest"><h4><code>/pin</code></h4><p class="desc">Pinterest (imagen o video del pin).</p><div class="ex"><span>/pin https://pin.it/...</span></div></div>
+<div class="cmd-card" data-q="dl vd"><h4><code>/dl</code> <code>/vd</code></h4><p class="desc">Descarga genérica multi-plataforma.</p><div class="ex"><span>/dl https://...</span></div></div>
+<p class="sec-label">Solo audio</p>
+<div class="cmd-card" data-q="yt-a"><h4><code>/yt-a</code> <span class="badge badge-audio">audio</span></h4><p class="desc">Solo el audio de YouTube (música).</p><div class="ex"><span>/yt-a https://youtu.be/xxxxx</span></div></div>
+<div class="cmd-card" data-q="x-a tw-a"><h4><code>/x-a</code> <code>/tw-a</code> <span class="badge badge-audio">audio</span></h4><p class="desc">Solo audio de X/Twitter.</p><div class="ex"><span>/x-a https://x.com/...</span></div></div>
+<div class="cmd-card" data-q="tk-a ig-a fb-a pin-a dl-a"><h4><code>/tk-a</code> <code>/ig-a</code> <code>/fb-a</code> <code>/pin-a</code> <code>/dl-a</code> <span class="badge badge-audio">audio</span></h4><p class="desc">Solo audio en otras plataformas o enlace genérico.</p><div class="ex"><span>/tk-a https://tiktok.com/...</span></div></div>
+<p class="sec-label">Otros</p>
+<div class="cmd-card" data-q="vdmp3 mp3"><h4><code>/vdmp3</code> <code>/mp3</code></h4><p class="desc">Video del chat → archivo MP3.</p><div class="ex">Responde al video con <span>/vdmp3</span></div></div>
+<div class="cmd-card" data-q="tts"><h4><code>/tts</code></h4><p class="desc">Texto → nota de voz.</p><div class="ex"><span>/tts Hola, ¿cómo están?</span></div></div>
+</div></div>
+
+<!-- HERRAMIENTAS -->
+<div class="view" id="view-cat-herramientas"><div class="wrap">
+<button type="button" class="back-btn" data-go="comandos">← Categorías</button>
+<h1 class="page-title">🧰 Herramientas</h1>
+<p class="page-sub">Utilidades del día a día.</p>
+<div class="cmd-card" data-q="traducir tr"><h4><code>/traducir</code> <code>/tr</code></h4><p class="desc">Traduce texto entre idiomas.</p><div class="ex"><span>/tr es en Hola amigos</span></div></div>
+<div class="cmd-card" data-q="clima weather"><h4><code>/clima</code> <code>/weather</code></h4><p class="desc">Clima de una ciudad.</p><div class="ex"><span>/clima Caracas</span></div></div>
+<div class="cmd-card" data-q="cancel"><h4><code>/cancel</code> <code>/cancelar</code></h4><p class="desc">Cancela una tarea en curso del bot.</p><div class="ex"><span>/cancel</span></div></div>
+<div class="cmd-card" data-q="ayuda"><h4><code>/ayuda</code></h4><p class="desc">Explica un comando dentro del chat.</p><div class="ex"><span>/ayuda s</span></div></div>
+<div class="cmd-card" data-q="menu menug"><h4><code>/menu</code> <code>/menug</code></h4><p class="desc">Menú por categorías o lista global.</p><div class="ex"><span>/menu</span></div></div>
+<div class="cmd-card" data-q="tutorial"><h4><code>/tutorial</code> <code>/tuto</code></h4><p class="desc">Tutorial corto en el chat.</p><div class="ex"><span>/tutorial</span></div></div>
+<div class="cmd-card" data-q="version news"><h4><code>/version</code> <code>/news</code></h4><p class="desc">Versión y novedades.</p><div class="ex"><span>/version</span></div></div>
+<div class="cmd-card" data-q="creador estado"><h4><code>/creador</code> <code>/estado</code></h4><p class="desc">Info del pack/dueño o estado del bot.</p><div class="ex"><span>/estado</span></div></div>
+</div></div>
+
+<!-- VINCULOS -->
+<div class="view" id="view-cat-vinculos"><div class="wrap">
+<button type="button" class="back-btn" data-go="comandos">← Categorías</button>
+<h1 class="page-title">💕 Vínculos</h1>
+<p class="page-sub">Parejas dentro del bot (juego social).</p>
+<div class="cmd-card" data-q="novios"><h4><code>/novios</code></h4><p class="desc">Empareja al instante con quien menciones.</p><div class="ex"><span>/novios @usuario</span></div></div>
+<div class="cmd-card" data-q="casarse"><h4><code>/casarse</code></h4><p class="desc">Propuesta de matrimonio (la otra persona debe aceptar a tiempo).</p><div class="ex"><span>/casarse @usuario</span></div></div>
+<div class="cmd-card" data-q="aceptar rechazar"><h4><code>/aceptar</code> <code>/rechazar</code></h4><p class="desc">Respuesta a una propuesta.</p><div class="ex"><span>/aceptar</span></div></div>
+<div class="cmd-card" data-q="romper"><h4><code>/romper</code></h4><p class="desc">Termina la relación del bot.</p><div class="ex"><span>/romper</span></div></div>
+<div class="cmd-card" data-q="pareja"><h4><code>/pareja</code></h4><p class="desc">Muestra tu pareja actual en el bot.</p><div class="ex"><span>/pareja</span></div></div>
+</div></div>
+
+<!-- DIVERSION -->
+<div class="view" id="view-cat-diversion"><div class="wrap">
+<button type="button" class="back-btn" data-go="comandos">← Categorías</button>
+<h1 class="page-title">🎮 Diversión</h1>
+<p class="page-sub">Acciones, medidores y mini juegos.</p>
+<div class="search-box"><input type="search" class="cat-search" placeholder="Buscar…"/></div>
+<p class="sec-label">Acciones</p>
+<div class="cmd-card" data-q="beso golpe abrazo matar bailar patada cachetada acariciar mordida mirada grito"><h4><code>/beso</code> <code>/golpe</code> <code>/abrazo</code> <code>/matar</code> <code>/bailar</code> <code>/patada</code> <code>/cachetada</code> <code>/acariciar</code>…</h4><p class="desc">Acciones de broma hacia otro usuario (responder o @mencionar).</p><div class="ex"><span>/beso @usuario</span> o responde con <span>/abrazo</span></div></div>
+<div class="cmd-card" data-q="banate duerme estudia come corre salta llora rie saluda despide abofetea empuja apunta suerte"><h4><code>/saluda</code> <code>/despide</code> <code>/suerte</code> <code>/duerme</code> <code>/estudia</code>…</h4><p class="desc">Saludos y mandatos en broma.</p><div class="ex"><span>/saluda</span></div></div>
+<p class="sec-label">Medidores</p>
+<div class="cmd-card" data-q="gay simp amor iq inteligencia cringe based frio calor rico pobre"><h4><code>/gay</code> <code>/simp</code> <code>/amor</code> <code>/iq</code> <code>/cringe</code>…</h4><p class="desc">Porcentajes al azar (solo diversión).</p><div class="ex"><span>/amor</span></div></div>
+<p class="sec-label">Juegos</p>
+<div class="cmd-card" data-q="8ball"><h4><code>/8ball</code></h4><p class="desc">Bola 8: preguntas con respuesta random.</p><div class="ex"><span>/8ball ¿Va a llover?</span></div></div>
+<div class="cmd-card" data-q="ship"><h4><code>/ship</code></h4><p class="desc">Compatibilidad entre dos personas.</p><div class="ex"><span>/ship @uno @dos</span></div></div>
+<div class="cmd-card" data-q="dado moneda elegir"><h4><code>/dado</code> <code>/moneda</code> <code>/elegir</code></h4><p class="desc">Azar: dado, cara/cruz u opciones con |.</p><div class="ex"><span>/elegir pizza | sushi</span></div></div>
+<div class="cmd-card" data-q="verdad reto insultar piropear"><h4><code>/verdad</code> <code>/reto</code> <code>/piropear</code> <code>/insultar</code></h4><p class="desc">Verdad/reto y frases random.</p><div class="ex"><span>/verdad</span></div></div>
+<div class="cmd-card" data-q="proyectarse"><h4><code>/proyectarse</code></h4><p class="desc">Frase random para proyectarse.</p><div class="ex"><span>/proyectarse</span></div></div>
+</div></div>
+
+<!-- COMUNIDAD -->
+<div class="view" id="view-cat-comunidad"><div class="wrap">
+<button type="button" class="back-btn" data-go="comandos">← Categorías</button>
+<h1 class="page-title">👥 Comunidad</h1>
+<p class="page-sub">Varias acciones piden que tú y el bot seáis admins.</p>
+<div class="cmd-card" data-q="grupo"><h4><code>/grupo</code></h4><p class="desc">Info del grupo.</p><div class="ex"><span>/grupo</span></div></div>
+<div class="cmd-card" data-q="link"><h4><code>/link</code></h4><p class="desc">Enlace de invitación.</p><div class="ex"><span>/link</span></div></div>
+<div class="cmd-card" data-q="admins"><h4><code>/admins</code></h4><p class="desc">Lista de administradores.</p><div class="ex"><span>/admins</span></div></div>
+<div class="cmd-card" data-q="todos"><h4><code>/todos</code></h4><p class="desc">Menciona a todos (con texto opcional).</p><div class="ex"><span>/todos Reunión a las 8</span></div></div>
+<div class="cmd-card" data-q="abrir cerrar"><h4><code>/abrir</code> <code>/cerrar</code></h4><p class="desc">Abre o cierra el grupo.</p><div class="ex"><span>/cerrar</span></div></div>
+<div class="cmd-card" data-q="kick"><h4><code>/kick</code></h4><p class="desc">Expulsa un miembro (admins).</p><div class="ex"><span>/kick @usuario</span></div></div>
+<div class="cmd-card" data-q="limpiar redes social"><h4><code>/limpiar</code> <code>/redes</code></h4><p class="desc">Limpiar mensajes del bot, redes.</p><div class="ex"><span>/redes</span></div></div>
+</div></div>
+
+<!-- SEGURIDAD -->
+<div class="view" id="view-cat-seguridad"><div class="wrap">
+<button type="button" class="back-btn" data-go="comandos">← Categorías</button>
+<h1 class="page-title">🛡️ Seguridad</h1>
+<p class="page-sub">Moderación y control. Algunos solo admin/dueño.</p>
+<div class="cmd-card" data-q="mod"><h4><code>/mod</code></h4><p class="desc">Estado de moderación.</p><div class="ex"><span>/mod</span></div></div>
+<div class="cmd-card" data-q="filtro"><h4><code>/filtro on|off</code></h4><p class="desc">Filtro de groserías.</p><div class="ex"><span>/filtro on</span></div></div>
+<div class="cmd-card" data-q="spam"><h4><code>/spam on|off</code></h4><p class="desc">Anti-spam.</p><div class="ex"><span>/spam on</span></div></div>
+<div class="cmd-card" data-q="banear"><h4><code>/banear on|off</code></h4><p class="desc">Expulsión por spam (según config).</p><div class="ex"><span>/banear off</span></div></div>
+<div class="cmd-card" data-q="bot boton botoff"><h4><code>/bot</code> <code>/boton</code> <code>/botoff</code></h4><p class="desc">Enciende o apaga el bot en el grupo.</p><div class="ex"><span>/botoff</span></div></div>
+<div class="cmd-card" data-q="limite estado"><h4><code>/limite</code> <code>/estado</code></h4><p class="desc">Límite de stickers y estado general.</p><div class="ex"><span>/estado</span></div></div>
+<p class="sec-label">Solo dueño del bot</p>
+<div class="cmd-card" data-q="menuadmin"><h4><code>/menuadmin</code></h4><p class="desc">Menú de administrador.</p><div class="ex"><span>/menuadmin</span></div></div>
+<div class="cmd-card" data-q="ping uptime botinfo owner"><h4><code>/ping</code> <code>/uptime</code> <code>/botinfo</code> <code>/owner</code></h4><p class="desc">Latencia, tiempo activo, datos del sistema y del dueño.</p><div class="ex"><span>/ping</span></div></div>
+<div class="cmd-card" data-q="say hidetag"><h4><code>/say</code> <code>/hidetag</code></h4><p class="desc">El bot escribe tu texto; /hidetag además menciona a todos sin mostrar la lista (grupos).</p><div class="ex"><span>/hidetag Aviso importante</span></div></div>
+<div class="cmd-card" data-q="calc"><h4><code>/calc</code></h4><p class="desc">Calculadora.</p><div class="ex"><span>/calc 2+2*5</span></div></div>
+<div class="cmd-card" data-q="grupos privado"><h4><code>/grupos</code> <code>/privado on|off</code></h4><p class="desc">Lista los grupos activados y permite o bloquea comandos en privado.</p><div class="ex"><span>/privado off</span></div></div>
+<div class="cmd-card" data-q="duracion"><h4><code>/s-duracion</code> <code>/duracion</code></h4><p class="desc">Cambia o muestra la duración de los stickers.</p><div class="ex"><span>/s-duracion 8</span></div></div>
+<div class="cmd-card" data-q="stname pack"><h4><code>/stname</code></h4><p class="desc">Cambia el nombre del pack y el autor de los stickers.</p><div class="ex"><span>/stname "Tavik Bot" "Stickers"</span></div></div>
+<div class="cmd-card" data-q="namebot botname"><h4><code>/name-bot</code></h4><p class="desc">Cambia el nombre visible del bot.</p><div class="ex"><span>/name-bot Tavik</span></div></div>
+<div class="cmd-card" data-q="setphone codigo pairing vincular"><h4><code>/setphone</code> <code>/codigo</code></h4><p class="desc">Configura el número del bot o pide un nuevo código de vinculación.</p><div class="ex"><span>/codigo</span></div></div>
+<div class="cmd-card" data-q="setaviso"><h4><code>/setaviso</code></h4><p class="desc">Elige el chat que recibe los avisos, o los desactiva.</p><div class="ex"><span>/setaviso off</span></div></div>
+</div></div>
+
+<!-- SIEMPRE -->
+<div class="view" id="view-cat-siempre"><div class="wrap">
+<button type="button" class="back-btn" data-go="comandos">← Categorías</button>
+<h1 class="page-title">⚡ Siempre activos</h1>
+<p class="page-sub">El bot reacciona sin que escribas un comando con /.</p>
+<div class="guide-block">
+<h3><span class="n">1</span> Audio → sticker</h3>
+<p>Responde a un <strong>sticker</strong> enviando una <strong>nota de voz</strong>. El bot intenta crear un sticker con ese audio. No hace falta escribir nada más.</p>
+<div class="ok">Dirección que funciona sola: audio respondiendo a sticker.</div>
+<div class="tip">Sticker respondiendo a audio <strong>no</strong> se combina solo. Para forzar cualquier dirección usa <code>/as</code>.</div>
+</div>
+<div class="cmd-card"><h4><code>/as</code></h4><p class="desc">Comando explícito para combinar sticker + audio en ambas direcciones.</p><div class="ex">Responde a uno de los dos y escribe <span>/as</span></div></div>
+</div></div>
+
+<!-- INSTALAR -->
+<div class="view" id="view-instalar"><div class="wrap">
+<button type="button" class="back-btn" data-go="home">← Inicio</button>
+<h1 class="page-title">Instalar en Termux</h1>
+<p class="page-sub">Android + Termux (F-Droid recomendado).</p>
+<div class="step"><div class="step-n">1</div><div><h3>Paquetes</h3><p>Actualiza e instala lo básico.</p>
+<pre><button type="button" class="copy-btn">copiar</button><span class="c"># Termux</span>
+pkg update && pkg upgrade -y
+pkg install -y git nodejs-lts python ffmpeg</pre></div></div>
+<div class="step"><div class="step-n">2</div><div><h3>Clonar TAVIK</h3>
+<pre><button type="button" class="copy-btn">copiar</button>git clone https://github.com/varkgb/TavikBot.git
+cd TavikBot
+npm install
+pip install -r requirements.txt
+bash start.sh</pre></div></div>
+<div class="step"><div class="step-n">3</div><div><h3>Vincular WhatsApp</h3><p>En el primer inicio: número del bot y del dueño (código de país, sin +). Luego QR o código en Dispositivos vinculados.</p></div></div>
+<div class="step"><div class="step-n">4</div><div><h3>Descargas</h3>
+<pre><button type="button" class="copy-btn">copiar</button>pkg install -y yt-dlp
+pip install -U yt-dlp</pre></div></div>
+<div class="cta-row" style="margin-top:16px">
+<a class="btn btn-green" href="https://github.com/varkgb/TavikBot" target="_blank" rel="noopener">GitHub</a>
+<a class="btn btn-dark" href="https://github.com/varkgb/TavikBot/blob/main/README.md" target="_blank" rel="noopener">README</a>
+</div>
+</div></div>
+
+<!-- FAQ -->
+<div class="view" id="view-faq"><div class="wrap">
+<button type="button" class="back-btn" data-go="home">← Inicio</button>
+<h1 class="page-title">Preguntas frecuentes</h1>
+<p class="page-sub">Toca una pregunta.</p>
+<div class="faq-item"><button type="button" class="faq-q">¿Por qué /s no hace el sticker? <span>▾</span></button><div class="faq-a">Hay que responder a una imagen/video, enviarla con /s en el texto, o usar /s con link. Solo /s suelto ya no usa la última foto del chat.</div></div>
+<div class="faq-item"><button type="button" class="faq-q">/yt me mandó una foto <span>▾</span></button><div class="faq-a">Suele ser la miniatura. Actualiza yt-dlp: <code>pip install -U yt-dlp</code>.</div></div>
+<div class="faq-item"><button type="button" class="faq-q">El bot se cierra solo <span>▾</span></button><div class="faq-a">Ajustes → Apps → Termux → Batería → permitir segundo plano. Un widget de Termux ayuda.</div></div>
+<div class="faq-item"><button type="button" class="faq-q">¿Cómo actualizo? <span>▾</span></button><div class="faq-a"><code>bash start.sh</code> o <code>bash update.sh</code> en la carpeta del bot.</div></div>
+<div class="faq-item"><button type="button" class="faq-q">¿Es oficial de WhatsApp? <span>▾</span></button><div class="faq-a">No. Proyecto independiente, no afiliado a Meta.</div></div>
+</div></div>
+
+<div class="wrap"><footer>
+<div><strong style="color:var(--text)">TAVIK Bot</strong> · no afiliado a WhatsApp/Meta</div>
+<div><a href="https://github.com/varkgb/TavikBot" target="_blank" rel="noopener">github.com/varkgb/TavikBot</a></div>
+<div><a href="https://github.com/varkgb" target="_blank" rel="noopener">GitHub</a> · <a href="https://youtube.com/@varkgbs" target="_blank" rel="noopener">YouTube</a> · <a href="https://x.com/Varkgb" target="_blank" rel="noopener">X</a></div>
+<div><a href="https://varkgb.github.io/TavikGlobal">TavikGlobal</a> · <a href="https://varkgb.github.io/TavikMusic">TavikMusic</a> · <a href="https://varkgb.github.io/TavikWeb">TavikWeb</a></div>
+</footer></div>
+
+<script>
+(function(){
+  const views=document.querySelectorAll('.view');
+  const navBtns=document.querySelectorAll('.nav-links button[data-go]');
+  function go(name){
+    const el=document.getElementById('view-'+name);
+    if(!el)return;
+    views.forEach(v=>v.classList.remove('active'));
+    el.classList.add('active');
+    navBtns.forEach(b=>{
+      const g=b.getAttribute('data-go');
+      b.classList.toggle('active', g===name || (name.startsWith('cat-')&&g==='comandos') || (name==='guia'&&g==='guia'));
+    });
+    window.scrollTo(0,0);
+    try{history.replaceState(null,'','#'+name)}catch(e){}
+  }
+  document.querySelectorAll('[data-go]').forEach(node=>{
+    node.addEventListener('click',e=>{
+      const name=node.getAttribute('data-go');
+      if(!name)return;
+      e.preventDefault();
+      go(name);
+    });
+  });
+  const hash=(location.hash||'').replace(/^#/,'');
+  if(hash&&document.getElementById('view-'+hash))go(hash);
+  document.querySelectorAll('.cat-search').forEach(input=>{
+    input.addEventListener('input',()=>{
+      const q=input.value.trim().toLowerCase();
+      const view=input.closest('.view');
+      view.querySelectorAll('.cmd-card').forEach(card=>{
+        const hay=(card.getAttribute('data-q')||'')+' '+card.textContent;
+        card.classList.toggle('hidden',q&&!hay.toLowerCase().includes(q));
+      });
+    });
+  });
+  document.querySelectorAll('.faq-q').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const item=btn.closest('.faq-item');
+      const open=item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+      if(!open)item.classList.add('open');
+    });
+  });
+  document.querySelectorAll('.copy-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const pre=btn.parentElement;
+      const text=pre.innerText.replace(/^copiar\s*/i,'').trim();
+      navigator.clipboard.writeText(text).then(()=>{
+        btn.textContent='listo';
+        setTimeout(()=>btn.textContent='copiar',1200);
+      }).catch(()=>{});
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "tavik-bot",
+  "version": "3.6.0",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "@whiskeysockets/baileys": "latest",
+    "pino": "^9.0.0",
+    "node-webpmux": "^3.1.7",
+    "qrcode-terminal": "^0.12.0"
+  },
+  "type": "commonjs"
+}
