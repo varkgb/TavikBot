@@ -12,6 +12,9 @@ https://github.com/user-attachments/assets/1cf9e501-3bc6-417d-98a5-cc02dd1c4507
 
 ---
 
+Si no entendiste el tutorial también esta la instalación aqui abajo
+
+
 ## ✅ Antes de empezar
 
 Necesitas:
